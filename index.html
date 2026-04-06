@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Scientific Number Checker</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 30px;
+      width: 350px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+      font-size: 24px;
+    }
+
+    p {
+      font-size: 14px;
+      color: #cce7ff;
+    }
+
+    input {
+      padding: 10px;
+      width: 90%;
+      border-radius: 10px;
+      border: none;
+      margin-top: 15px;
+      outline: none;
+      font-size: 16px;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      background: #00c6ff;
+      background: linear-gradient(to right, #0072ff, #00c6ff);
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 15px rgba(0,198,255,0.4);
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>🔬 Scientific Checker</h1>
+    <p>Example: 5 → No | 5 x 10^3 → Yes</p>
+
+    <input type="text" id="inputNumber" placeholder="Enter number...">
+    <br>
+    <button onclick="checkScientific()">Check</button>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function checkScientific() {
+      const input = document.getElementById("inputNumber").value.trim();
+      const result = document.getElementById("result");
+
+      const scientificPattern = /^\d+(\.\d+)?\s*[xX]\s*10\^[-+]?\d+$/;
+
+      if (scientificPattern.test(input)) {
+        result.innerText = "Yes, it is scientific number";
+        result.style.color = "#00ffcc";
+      } else {
+        result.innerText = "No, it is not scientific number";
+        result.style.color = "#ff6b6b";
+      }
+    }
+  </script>
+
+</body>
+</html>
+
